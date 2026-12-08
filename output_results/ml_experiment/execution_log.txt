@@ -1,0 +1,48 @@
+========================================================================
+EKSPERIMEN KLASIFIKASI POSTUR KUDA-KUDA BILIAR (MEDIAPIPE + ML)
+Waktu Eksekusi: 2026-12-09 03:51:33
+========================================================================
+[DATA] Ekstraksi 8 fitur selesai untuk 97/97 citra dalam 101.55 detik.
+[INFO] Dataset fitur disimpan ke: output_results/ml_experiment\extracted_features_dataset.csv
+
+========================================================================
+PEMBAGIAN DATASET & PENANGANAN KETIDAKSEIMBANGAN KELAS
+========================================================================
+Total Sampel        : 97 citra (BENAR: 75, SALAH: 22)
+Training Set (80%)  : 77 citra (BENAR: 60, SALAH: 17)
+Train Balanced (Aug): 120 sampel (BENAR: 60, SALAH: 60)
+Testing Set (20%)   : 20 citra (BENAR: 15, SALAH: 5)
+
+------------------------------------------------------------------------
+MODEL: SVM
+------------------------------------------------------------------------
+Hyperparameter Awal   : {'clf__C': 1.0, 'clf__kernel': 'rbf', 'clf__gamma': 'scale', 'clf__class_weight': 'balanced'} (Test Acc: 85.00%)
+Best Tuned Params     : {'clf__C': 1.0, 'clf__class_weight': 'balanced', 'clf__gamma': 'scale', 'clf__kernel': 'rbf'}
+Test Split (20%)      : Acc=85.00%, Prec=81.25%, Rec=76.67%, F1-Macro=78.49%
+5-Fold CV (97 Citra)  : Acc=92.79% ± 2.50%, F1-Macro=88.75% ± 5.45%
+Confusion Matrix (CV) : [[TP=72, FN=3], [FP=4, TN=18]]
+Kasus Misklasifikasi  : ['WhatsApp Image 2026-10-21 at 16.01.03 (1).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.05 (2).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.09.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.10.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.12.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.13 (1).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.20 (1).jpeg']
+
+------------------------------------------------------------------------
+MODEL: KNN
+------------------------------------------------------------------------
+Hyperparameter Awal   : {'clf__n_neighbors': 5, 'clf__weights': 'uniform', 'clf__metric': 'euclidean'} (Test Acc: 85.00%)
+Best Tuned Params     : {'clf__metric': 'manhattan', 'clf__n_neighbors': 9, 'clf__weights': 'distance'}
+Test Split (20%)      : Acc=75.00%, Prec=70.83%, Rec=76.67%, F1-Macro=71.51%
+5-Fold CV (97 Citra)  : Acc=87.58% ± 5.36%, F1-Macro=83.05% ± 6.62%
+Confusion Matrix (CV) : [[TP=67, FN=8], [FP=4, TN=18]]
+Kasus Misklasifikasi  : ['WhatsApp Image 2026-10-21 at 16.00.59 (1).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.00.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.01.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.04.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.05 (2).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.05.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.10.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.11 (2).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.12.jpeg', 'WhatsApp Image 2026-10-21 at 16.01.13 (1).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.20 (1).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.21 (3).jpeg']
+
+------------------------------------------------------------------------
+MODEL: Random Forest
+------------------------------------------------------------------------
+Hyperparameter Awal   : {'clf__n_estimators': 100, 'clf__max_depth': None, 'clf__min_samples_split': 2, 'clf__class_weight': 'balanced'} (Test Acc: 100.00%)
+Best Tuned Params     : {'clf__class_weight': 'balanced', 'clf__max_depth': 8, 'clf__min_samples_split': 2, 'clf__n_estimators': 50}
+Test Split (20%)      : Acc=95.00%, Prec=96.88%, Rec=90.00%, F1-Macro=92.83%
+5-Fold CV (97 Citra)  : Acc=97.89% ± 2.58%, F1-Macro=96.79% ± 3.96%
+Confusion Matrix (CV) : [[TP=74, FN=1], [FP=1, TN=21]]
+Kasus Misklasifikasi  : ['WhatsApp Image 2026-10-21 at 16.01.13 (1).jpeg', 'WhatsApp Image 2026-10-21 at 16.01.20 (1).jpeg']
+[INFO] Metrik eksperimen disimpan ke: output_results/ml_experiment\experiment_metrics.json
+[INFO] 4 grafik visualisasi disimpan di: output_results/ml_experiment/
+
+[SUKSES] Seluruh pipeline eksperimen & visualisasi selesai.

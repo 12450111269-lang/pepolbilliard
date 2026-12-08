@@ -1,0 +1,346 @@
+{
+  "timestamp": "2026-12-09T03:55:11.226069",
+  "dataset_total": 97,
+  "class_counts": {
+    "BENAR": 75,
+    "SALAH": 22
+  },
+  "subset_counts": {
+    "frames_short_total": 45,
+    "wa_total": 52,
+    "wa_benar": 30,
+    "wa_salah": 22
+  },
+  "feature_stats": {
+    "shooting_elbow": {
+      "benar_mean": 76.16,
+      "benar_std": 26.92,
+      "salah_mean": 134.41,
+      "salah_std": 41.33
+    },
+    "bridge_elbow": {
+      "benar_mean": 152.52,
+      "benar_std": 30.39,
+      "salah_mean": 130.45,
+      "salah_std": 54.9
+    },
+    "back_knee": {
+      "benar_mean": 170.56,
+      "benar_std": 6.11,
+      "salah_mean": 160.57,
+      "salah_std": 20.51
+    },
+    "front_knee": {
+      "benar_mean": 159.24,
+      "benar_std": 8.55,
+      "salah_mean": 152.65,
+      "salah_std": 21.32
+    },
+    "torso_incline": {
+      "benar_mean": 33.13,
+      "benar_std": 14.87,
+      "salah_mean": 40.95,
+      "salah_std": 34.39
+    },
+    "torso_height_ratio": {
+      "benar_mean": 0.2,
+      "benar_std": 0.05,
+      "salah_mean": 0.2,
+      "salah_std": 0.13
+    },
+    "wrist_shoulder_dx_norm": {
+      "benar_mean": 0.32,
+      "benar_std": 0.18,
+      "salah_mean": 0.53,
+      "salah_std": 0.86
+    },
+    "mean_visibility": {
+      "benar_mean": 0.71,
+      "benar_std": 0.08,
+      "salah_mean": 0.63,
+      "salah_std": 0.16
+    }
+  },
+  "models": {
+    "SVM": {
+      "initial_params": {
+        "clf__C": "1.0",
+        "clf__kernel": "rbf",
+        "clf__gamma": "scale",
+        "clf__class_weight": "balanced"
+      },
+      "initial_test_acc": 85.0,
+      "best_params": {
+        "clf__C": "1.0",
+        "clf__class_weight": "balanced",
+        "clf__gamma": "scale",
+        "clf__kernel": "rbf"
+      },
+      "test_split": {
+        "accuracy": 85.0,
+        "precision_macro": 81.25,
+        "recall_macro": 76.67,
+        "f1_macro": 78.49,
+        "precision_benar": 87.5,
+        "recall_benar": 93.33,
+        "f1_benar": 90.32,
+        "confusion_matrix": [
+          [
+            14,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "cv_5fold": {
+        "accuracy_mean": 92.79,
+        "accuracy_std": 2.5,
+        "precision_macro": 90.23,
+        "recall_macro": 88.91,
+        "f1_macro_mean": 88.75,
+        "f1_macro_std": 5.45,
+        "f1_macro_oof": 89.54,
+        "confusion_matrix": [
+          [
+            72,
+            3
+          ],
+          [
+            4,
+            18
+          ]
+        ],
+        "misclassified_files": [
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.03 (1).jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.05 (2).jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.09.jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.10.jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.12.jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.13 (1).jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.20 (1).jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          }
+        ]
+      },
+      "feature_importances": null
+    },
+    "KNN": {
+      "initial_params": {
+        "clf__n_neighbors": "5",
+        "clf__weights": "uniform",
+        "clf__metric": "euclidean"
+      },
+      "initial_test_acc": 85.0,
+      "best_params": {
+        "clf__metric": "manhattan",
+        "clf__n_neighbors": "9",
+        "clf__weights": "distance"
+      },
+      "test_split": {
+        "accuracy": 75.0,
+        "precision_macro": 70.83,
+        "recall_macro": 76.67,
+        "f1_macro": 71.51,
+        "precision_benar": 91.67,
+        "recall_benar": 73.33,
+        "f1_benar": 81.48,
+        "confusion_matrix": [
+          [
+            11,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "cv_5fold": {
+        "accuracy_mean": 87.58,
+        "accuracy_std": 5.36,
+        "precision_macro": 81.8,
+        "recall_macro": 85.58,
+        "f1_macro_mean": 83.05,
+        "f1_macro_std": 6.62,
+        "f1_macro_oof": 83.39,
+        "confusion_matrix": [
+          [
+            67,
+            8
+          ],
+          [
+            4,
+            18
+          ]
+        ],
+        "misclassified_files": [
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.00.59 (1).jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.00.jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.01.jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.04.jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.05 (2).jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.05.jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.10.jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.11 (2).jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.12.jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.13 (1).jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.20 (1).jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.21 (3).jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          }
+        ]
+      },
+      "feature_importances": null
+    },
+    "Random Forest": {
+      "initial_params": {
+        "clf__n_estimators": "100",
+        "clf__max_depth": "None",
+        "clf__min_samples_split": "2",
+        "clf__class_weight": "balanced"
+      },
+      "initial_test_acc": 100.0,
+      "best_params": {
+        "clf__class_weight": "balanced",
+        "clf__max_depth": "8",
+        "clf__min_samples_split": "2",
+        "clf__n_estimators": "50"
+      },
+      "test_split": {
+        "accuracy": 95.0,
+        "precision_macro": 96.88,
+        "recall_macro": 90.0,
+        "f1_macro": 92.83,
+        "precision_benar": 93.75,
+        "recall_benar": 100.0,
+        "f1_benar": 96.77,
+        "confusion_matrix": [
+          [
+            15,
+            0
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "cv_5fold": {
+        "accuracy_mean": 97.89,
+        "accuracy_std": 2.58,
+        "precision_macro": 97.06,
+        "recall_macro": 97.06,
+        "f1_macro_mean": 96.79,
+        "f1_macro_std": 3.96,
+        "f1_macro_oof": 97.06,
+        "confusion_matrix": [
+          [
+            74,
+            1
+          ],
+          [
+            1,
+            21
+          ]
+        ],
+        "misclassified_files": [
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.13 (1).jpeg",
+            "true": "SALAH",
+            "pred": "BENAR"
+          },
+          {
+            "file": "WhatsApp Image 2026-10-21 at 16.01.20 (1).jpeg",
+            "true": "BENAR",
+            "pred": "SALAH"
+          }
+        ]
+      },
+      "feature_importances": [
+        0.3188852271846771,
+        0.03947209848602354,
+        0.057877971378033875,
+        0.05080496570268274,
+        0.15584337348177868,
+        0.17316646315526885,
+        0.04624604379598027,
+        0.15770385681555493
+      ]
+    }
+  }
+}

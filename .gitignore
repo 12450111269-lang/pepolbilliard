@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.vscode/
+*.tmp
+models/*.task
+cleaned_images/
+1000486159_frames/
+WhatsApp Image*.jpeg
+output_results/*
+!output_results/ml_experiment/
